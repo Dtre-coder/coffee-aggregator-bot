@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Избранное</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body data-page="favorites">
+    <main class="page">
+      <div class="container">
+        <div class="topbar">
+          <div>
+            <h1>Избранное</h1>
+            <p class="muted">Сохраненные напитки доступны после перезагрузки</p>
+          </div>
+          <a class="btn" href="index.html">Назад к карте</a>
+        </div>
+        <section id="favoritesRoot" class="favorite-list"></section>
+      </div>
+    </main>
+    <nav class="bottom-nav" aria-label="Навигация">
+      <a href="index.html" data-nav="map">Карта</a>
+      <a href="favorites.html" data-nav="favorites">Избранное</a>
+    </nav>
+    <div id="toast" class="toast" aria-live="polite"></div>
+    <script src="app.js"></script>
+  </body>
+</html>

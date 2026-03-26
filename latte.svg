@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1500" viewBox="0 0 1200 1500">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b0f14"/>
+      <stop offset="1" stop-color="#101a24"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="35%" cy="25%" r="70%">
+      <stop offset="0" stop-color="#00c389" stop-opacity=".28"/>
+      <stop offset="1" stop-color="#00c389" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="glass" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity=".18"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity=".08"/>
+    </linearGradient>
+    <linearGradient id="coffee" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#c98a5a"/>
+      <stop offset="1" stop-color="#8b4f2a"/>
+    </linearGradient>
+    <linearGradient id="milk" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff6e9"/>
+      <stop offset="1" stop-color="#f3dfc6"/>
+    </linearGradient>
+    <filter id="blur" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="14"/>
+    </filter>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="18" stdDeviation="22" flood-color="#000" flood-opacity=".45"/>
+    </filter>
+  </defs>
+
+  <rect width="1200" height="1500" fill="url(#bg)"/>
+  <circle cx="360" cy="340" r="520" fill="url(#glow)"/>
+  <circle cx="890" cy="420" r="420" fill="#6366f1" opacity=".16" filter="url(#blur)"/>
+
+  <!-- glass card -->
+  <g filter="url(#shadow)">
+    <rect x="120" y="170" width="960" height="1160" rx="64" fill="url(#glass)" stroke="#ffffff" stroke-opacity=".14"/>
+  </g>
+
+  <!-- cup -->
+  <g transform="translate(0,10)">
+    <path d="M380 980c-12-230-20-380-20-450 0-120 86-210 240-210s240 90 240 210c0 70-8 220-20 450-10 186-152 310-220 310s-210-124-220-310z"
+          fill="#ffffff" fill-opacity=".08" stroke="#ffffff" stroke-opacity=".18" stroke-width="6"/>
+
+    <!-- drink layers -->
+    <clipPath id="cupClip">
+      <path d="M410 960c-10-205-16-345-16-412 0-100 72-175 206-175s206 75 206 175c0 67-6 207-16 412-9 160-130 270-190 270s-181-110-190-270z"/>
+    </clipPath>
+
+    <g clip-path="url(#cupClip)">
+      <rect x="380" y="540" width="440" height="520" fill="url(#coffee)" opacity=".95"/>
+      <rect x="380" y="460" width="440" height="220" fill="url(#milk)" opacity=".92"/>
+      <path d="M420 470c70 40 130 40 180 0 52-42 110-42 180 0 60 36 80 20 110-6v110H420z"
+            fill="#ffffff" opacity=".14"/>
+    </g>
+
+    <!-- rim highlight -->
+    <path d="M395 520c0-108 84-190 205-190s205 82 205 190"
+          fill="none" stroke="#ffffff" stroke-opacity=".22" stroke-width="10" stroke-linecap="round"/>
+
+    <!-- tiny label -->
+    <g opacity=".9">
+      <rect x="465" y="860" width="270" height="64" rx="32" fill="#0b0f14" opacity=".35" stroke="#ffffff" stroke-opacity=".12"/>
+      <text x="600" y="903" font-family="Inter, -apple-system, system-ui, Segoe UI, sans-serif" font-size="28" text-anchor="middle" fill="#ffffff" fill-opacity=".88" font-weight="700">
+        LATTE
+      </text>
+    </g>
+  </g>
+
+  <!-- subtle grain -->
+  <g opacity=".05">
+    <circle cx="240" cy="1180" r="3" fill="#fff"/>
+    <circle cx="980" cy="260" r="2.5" fill="#fff"/>
+    <circle cx="1040" cy="1180" r="2.5" fill="#fff"/>
+    <circle cx="260" cy="260" r="2.5" fill="#fff"/>
+  </g>
+</svg>

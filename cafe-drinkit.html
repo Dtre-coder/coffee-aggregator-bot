@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Drinkit - Меню</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body data-page="menu" data-cafe="drinkit">
+    <main class="page" data-cafe-page="drinkit">
+      <div class="container">
+        <div class="topbar">
+          <div>
+            <h1>Drinkit</h1>
+            <p id="cafeMeta" class="muted"></p>
+          </div>
+          <div class="actions-row">
+            <a class="btn" href="index.html">Назад к карте</a>
+            <a class="btn" href="favorites.html">Избранное <span class="count-badge" data-fav-count>0</span></a>
+          </div>
+        </div>
+
+        <div class="toolbar">
+          <input id="menuSearch" class="search" type="search" placeholder="Поиск напитка" />
+          <button class="filter-btn is-active" data-filter="all">Все</button>
+          <button class="filter-btn" data-filter="latte">Латте</button>
+          <button class="filter-btn" data-filter="cappuccino">Капучино</button>
+          <button class="filter-btn" data-filter="raf">Раф</button>
+        </div>
+
+        <section class="card-grid">
+          <a class="product-card" href="product.html?id=latte_drinkit" data-product-id="latte_drinkit">
+  <img class="product-image" src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=900&q=80" alt="Латте" />
+  <button class="fav-btn" data-fav-id="latte_drinkit" aria-label="Добавить в избранное">♡</button>
+  <div class="product-info">
+    <h3 class="product-title">Латте</h3>
+    <p class="product-sub">Фирменный стиль Drinkit</p>
+  </div>
+</a>
+          <a class="product-card" href="product.html?id=cappuccino_drinkit" data-product-id="cappuccino_drinkit">
+  <img class="product-image" src="https://images.unsplash.com/photo-1494314671902-399b18174975?auto=format&fit=crop&w=900&q=80" alt="Капучино" />
+  <button class="fav-btn" data-fav-id="cappuccino_drinkit" aria-label="Добавить в избранное">♡</button>
+  <div class="product-info">
+    <h3 class="product-title">Капучино</h3>
+    <p class="product-sub">Яркий кофейный вкус</p>
+  </div>
+</a>
+          <a class="product-card" href="product.html?id=raf_drinkit" data-product-id="raf_drinkit">
+  <img class="product-image" src="https://images.unsplash.com/photo-1442512595331-e89e73853f31?auto=format&fit=crop&w=900&q=80" alt="Раф карамельный" />
+  <button class="fav-btn" data-fav-id="raf_drinkit" aria-label="Добавить в избранное">♡</button>
+  <div class="product-info">
+    <h3 class="product-title">Раф карамельный</h3>
+    <p class="product-sub">Карамель и сливки</p>
+  </div>
+</a>
+        </section>
+      </div>
+    </main>
+    <nav class="bottom-nav" aria-label="Навигация">
+      <a href="index.html" data-nav="map">Карта</a>
+      <a href="favorites.html" data-nav="favorites">Избранное</a>
+    </nav>
+    <div id="toast" class="toast" aria-live="polite"></div>
+    <script src="app.js"></script>
+  </body>
+</html>

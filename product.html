@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Карточка товара</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body data-page="menu">
+    <main class="page">
+      <div class="container">
+        <div class="topbar">
+          <a class="btn" href="index.html">К карте</a>
+          <a class="btn" href="favorites.html">Избранное <span class="count-badge" data-fav-count>0</span></a>
+        </div>
+
+        <section class="product-layout">
+          <div class="panel">
+            <img id="productImage" src="" alt="" />
+          </div>
+          <div class="panel">
+            <h1 id="productTitle">Загрузка...</h1>
+            <p id="productDesc" class="muted"></p>
+            <div class="summary-box">
+              <div class="summary-row"><span class="muted">Базовая цена</span><strong id="basePrice">-</strong></div>
+              <div class="summary-row"><span class="muted">Итого</span><strong id="totalPrice">-</strong></div>
+            </div>
+
+            <div class="options">
+              <div class="option-group">
+                <h3>Объем</h3>
+                <div class="option-row">
+                  <label class="pill"><input type="radio" name="size" value="0.2" checked /> 0.2</label>
+                  <label class="pill"><input type="radio" name="size" value="0.3" /> 0.3</label>
+                  <label class="pill"><input type="radio" name="size" value="0.4" /> 0.4</label>
+                </div>
+              </div>
+
+              <div class="option-group">
+                <h3>Сироп</h3>
+                <div class="option-row">
+                  <label class="pill"><input type="radio" name="syrup" value="none" checked /> Без сиропа</label>
+                  <label class="pill"><input type="radio" name="syrup" value="vanilla" /> Ваниль</label>
+                  <label class="pill"><input type="radio" name="syrup" value="caramel" /> Карамель</label>
+                </div>
+              </div>
+
+              <div class="option-group">
+                <h3>Молоко</h3>
+                <div class="option-row">
+                  <label class="pill"><input type="radio" name="milk" value="normal" checked /> Обычное</label>
+                  <label class="pill"><input type="radio" name="milk" value="oat" /> Овсяное</label>
+                </div>
+              </div>
+            </div>
+
+            <div class="sticky-order">
+              <button id="orderBtn" class="btn btn-accent btn-wide">Заказать</button>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <div id="orderModal" class="modal" role="dialog" aria-modal="true" aria-label="Подтверждение заказа">
+      <div class="modal-card">
+        <h3>Заказ оформлен (демо)</h3>
+        <p>Данные сохранены локально, оплата и отправка не выполняются.</p>
+        <button class="btn btn-accent" data-modal-close>Понятно</button>
+      </div>
+    </div>
+
+    <nav class="bottom-nav" aria-label="Навигация">
+      <a href="index.html" data-nav="map">Карта</a>
+      <a href="favorites.html" data-nav="favorites">Избранное</a>
+    </nav>
+    <div id="toast" class="toast" aria-live="polite"></div>
+    <script src="app.js"></script>
+  </body>
+</html>

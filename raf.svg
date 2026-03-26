@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1500" viewBox="0 0 1200 1500">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b0f14"/>
+      <stop offset="1" stop-color="#101a24"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="40%" cy="25%" r="70%">
+      <stop offset="0" stop-color="#f43f5e" stop-opacity=".16"/>
+      <stop offset="1" stop-color="#f43f5e" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow2" cx="75%" cy="20%" r="70%">
+      <stop offset="0" stop-color="#00c389" stop-opacity=".18"/>
+      <stop offset="1" stop-color="#00c389" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="glass" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity=".18"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity=".08"/>
+    </linearGradient>
+    <linearGradient id="cream" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f3d8b6"/>
+      <stop offset="1" stop-color="#d7a77a"/>
+    </linearGradient>
+    <linearGradient id="foam" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff6ea"/>
+      <stop offset="1" stop-color="#f3dfc6"/>
+    </linearGradient>
+    <filter id="blur" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="16"/>
+    </filter>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="18" stdDeviation="22" flood-color="#000" flood-opacity=".45"/>
+    </filter>
+  </defs>
+
+  <rect width="1200" height="1500" fill="url(#bg)"/>
+  <circle cx="420" cy="340" r="520" fill="url(#glow)"/>
+  <circle cx="860" cy="320" r="520" fill="url(#glow2)"/>
+  <circle cx="860" cy="520" r="420" fill="#6366f1" opacity=".12" filter="url(#blur)"/>
+
+  <g filter="url(#shadow)">
+    <rect x="120" y="170" width="960" height="1160" rx="64" fill="url(#glass)" stroke="#ffffff" stroke-opacity=".14"/>
+  </g>
+
+  <!-- cup -->
+  <g transform="translate(0,10)">
+    <path d="M360 980c-14-240-22-400-22-470 0-122 90-210 262-210s262 88 262 210c0 70-8 230-22 470-11 194-162 320-240 320s-229-126-240-320z"
+          fill="#ffffff" fill-opacity=".08" stroke="#ffffff" stroke-opacity=".18" stroke-width="6"/>
+
+    <clipPath id="cupClip">
+      <path d="M392 960c-12-212-18-360-18-432 0-104 76-180 226-180s226 76 226 180c0 72-6 220-18 432-10 167-136 280-208 280s-198-113-208-280z"/>
+    </clipPath>
+
+    <g clip-path="url(#cupClip)">
+      <rect x="360" y="500" width="480" height="620" fill="url(#cream)" opacity=".95"/>
+      <rect x="360" y="430" width="480" height="210" fill="url(#foam)" opacity=".94"/>
+      <!-- swirl -->
+      <path d="M430 510c70-70 140-70 210 0 70 70 140 70 210 0"
+            fill="none" stroke="#a86f3c" stroke-opacity=".32" stroke-width="22" stroke-linecap="round"/>
+    </g>
+
+    <!-- rim -->
+    <path d="M378 510c0-105 90-182 222-182s222 77 222 182"
+          fill="none" stroke="#ffffff" stroke-opacity=".20" stroke-width="10" stroke-linecap="round"/>
+
+    <g opacity=".9">
+      <rect x="490" y="860" width="220" height="64" rx="32" fill="#0b0f14" opacity=".35" stroke="#ffffff" stroke-opacity=".12"/>
+      <text x="600" y="903" font-family="Inter, -apple-system, system-ui, Segoe UI, sans-serif" font-size="28" text-anchor="middle" fill="#ffffff" fill-opacity=".88" font-weight="700">
+        RAF
+      </text>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Coffee City - Екатеринбург</title>
+    <link rel="stylesheet" href="styles.css" />
+
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+      integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+      crossorigin=""
+    />
+  </head>
+
+  <body data-page="single">
+    <main class="page">
+      <!-- MAP -->
+      <section class="view is-active" id="view-map" aria-label="Карта кофеен" data-view="map">
+        <div class="container">
+          <div class="topbar">
+            <div>
+              <h1>Выберите кофейню</h1>
+              <p class="muted">Популярные сети Екатеринбурга + быстрый переход</p>
+            </div>
+            <a class="btn" href="#view=favorites"
+              >Избранное <span class="count-badge" data-fav-count>0</span></a
+            >
+          </div>
+
+          <section class="hero-card">
+            <div class="map-block" id="cityMapSingle" aria-label="Интерактивная карта кофеен"></div>
+          </section>
+
+          <section class="map-under">
+            <div class="section-title section-title-sm">Кофейни рядом</div>
+            <div id="singleCafeList" class="cafe-list cafe-list-3"></div>
+          </section>
+        </div>
+      </section>
+
+      <!-- CAFE -->
+      <section class="view" id="view-cafe" aria-label="Меню кофейни" data-view="cafe">
+        <div class="container">
+          <div class="topbar">
+            <div>
+              <h1 id="cafeTitle">Кофейня</h1>
+              <p id="cafeMeta" class="muted"></p>
+            </div>
+            <div class="actions-row">
+              <a class="btn" href="#view=map">Назад к карте</a>
+              <a class="btn" href="#view=favorites">Избранное</a>
+            </div>
+          </div>
+
+          <div class="toolbar">
+            <input id="menuSearchSingle" class="search" type="search" placeholder="Поиск напитка" />
+            <button class="filter-btn is-active" data-filter="all">Все</button>
+            <button class="filter-btn" data-filter="latte">Латте</button>
+            <button class="filter-btn" data-filter="cappuccino">Капучино</button>
+            <button class="filter-btn" data-filter="raf">Раф</button>
+          </div>
+
+          <section class="card-grid" id="singleMenuGrid"></section>
+        </div>
+      </section>
+
+      <!-- PRODUCT -->
+      <section class="view" id="view-product" aria-label="Карточка товара" data-view="product">
+        <div class="container">
+          <div class="topbar">
+            <a class="btn" href="#view=map">К карте</a>
+            <a class="btn" href="#view=favorites">Избранное</a>
+          </div>
+
+          <section class="product-layout">
+            <div class="panel">
+              <img id="productImageSingle" src="" alt="" />
+            </div>
+            <div class="panel">
+              <h1 id="productTitleSingle" class="h1-tight">Загрузка...</h1>
+              <p id="productDescSingle" class="muted"></p>
+
+              <div class="summary-box">
+                <div class="summary-row"><span class="muted">Базовая цена</span><strong id="basePriceSingle">-</strong></div>
+                <div class="summary-row"><span class="muted">Итого</span><strong id="totalPriceSingle">-</strong></div>
+              </div>
+
+              <div class="options">
+                <div class="option-group">
+                  <h3>Объем</h3>
+                  <div class="option-row">
+                    <label class="pill"><input type="radio" name="sizeSingle" value="0.2" checked /> 0.2</label>
+                    <label class="pill"><input type="radio" name="sizeSingle" value="0.3" /> 0.3</label>
+                    <label class="pill"><input type="radio" name="sizeSingle" value="0.4" /> 0.4</label>
+                  </div>
+                </div>
+
+                <div class="option-group">
+                  <h3>Сироп</h3>
+                  <div class="option-row">
+                    <label class="pill"><input type="radio" name="syrupSingle" value="none" checked /> Без сиропа</label>
+                    <label class="pill"><input type="radio" name="syrupSingle" value="vanilla" /> Ваниль</label>
+                    <label class="pill"><input type="radio" name="syrupSingle" value="caramel" /> Карамель</label>
+                  </div>
+                </div>
+
+                <div class="option-group">
+                  <h3>Молоко</h3>
+                  <div class="option-row">
+                    <label class="pill"><input type="radio" name="milkSingle" value="normal" checked /> Обычное</label>
+                    <label class="pill"><input type="radio" name="milkSingle" value="oat" /> Овсяное</label>
+                  </div>
+                </div>
+              </div>
+
+              <div class="sticky-order">
+                <button id="orderBtnSingle" class="btn btn-accent btn-wide">Заказать</button>
+              </div>
+            </div>
+          </section>
+        </div>
+      </section>
+
+      <!-- FAVORITES -->
+      <section class="view" id="view-favorites" aria-label="Избранное" data-view="favorites">
+        <div class="container">
+          <div class="topbar">
+            <div>
+              <h1>Избранное</h1>
+              <p class="muted">Сохраненные напитки доступны после перезагрузки</p>
+            </div>
+            <a class="btn" href="#view=map">Назад к карте</a>
+          </div>
+          <section id="favoritesRootSingle" class="favorite-list"></section>
+        </div>
+      </section>
+    </main>
+
+    <!-- Bottom nav -->
+    <nav class="bottom-nav" aria-label="Навигация">
+      <a href="#view=map" data-nav="map">Карта</a>
+      <a href="#view=favorites" data-nav="favorites">Избранное</a>
+    </nav>
+
+    <div id="orderModalSingle" class="modal" role="dialog" aria-modal="true" aria-label="Подтверждение заказа">
+      <div class="modal-card">
+        <h3>Заказ оформлен (демо)</h3>
+        <p>Данные сохранены локально, оплата и отправка не выполняются.</p>
+        <button class="btn btn-accent" data-modal-close-single>Понятно</button>
+      </div>
+    </div>
+
+    <div id="toastSingle" class="toast" aria-live="polite"></div>
+
+    <script
+      src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+      integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+      crossorigin=""
+    ></script>
+
+    <script src="single-app.js"></script>
+  </body>
+</html>
+
